@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Manage Rooms{% endblock %}
+
+{% block content %}
+<h2>Manage Rooms</h2>
+
+<button id="toggleCreate" class="primary">+ Create Room</button>
+
+<div id="createForm" style="display:none; margin-top: 1rem;">
+    <form action="/rooms/create" method="post">
+        <label>Name:</label><br/>
+        <input type="text" name="name" required/><br/><br/>
+        <label>Location:</label><br/>
+        <input type="text" name="location" /><br/><br/>
+        <label>IP Address:</label><br/>
+        <input type="text" name="ip_address" /><br/><br/>
+        <label>Workspace ID:</label><br/>
+        <input type="text" name="workspace_id" required/><br/><br/>
+        <label>Health Check Enabled:</label>
+        <input type="checkbox" name="health_check_enabled"/><br/>
+        <label>Test Call Enabled:</label>
+        <input type="checkbox" name="test_call_enabled"/><br/><br/>
+        <label>Health Check Time (HH:mm):</label><br/>
+        <input type="time" name="health_check_time" required/><br/><br/>
+        <label>Test Call Time (HH:mm):</label><br/>
+        <input type="time" name="test_call_time" required/><br/><br/>
+        <button type="submit" class="primary">Create Room</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Workspace ID</th>
+            <th>Health Check</th>
+            <th>Test Call</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% if rooms %}
+        {% for room in rooms %}
+        <tr>
+            <td data-label="Name">{{ room.name }}</td>
+            <td data-label="Location">{{ room.location }}</td>
+            <td data-label="Workspace ID">{{ room.workspace_id }}</td>
+            <td data-label="Health Check">{{ 'Enabled' if room.health_check_enabled else 'Disabled' }}</td>
+            <td data-label="Test Call">{{ 'Enabled' if room.test_call_enabled else 'Disabled' }}</td>
+            <td data-label="Actions">
+                <a href="/rooms/{{ room.id }}/edit">Edit</a> |
+                <a href="/rooms/{{ room.id }}/delete" onclick="return confirm('Are you sure to delete this room?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="6" style="text-align:center;">No rooms available.</td>
+        </tr>
+    {% endif %}
+    </tbody>
+</table>
+
+<script>
+    document.getElementById('toggleCreate').addEventListener('click', function() {
+        const form = document.getElementById('createForm');
+        if (form.style.display === 'none') {
+            form.style.display = 'block';
+            this.textContent = 'Hide Create Form';
+        } else {
+            form.style.display = 'none';
+            this.textContent = '+ Create Room';
+        }
+    });
+</script>
+{% endblock %}

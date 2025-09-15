@@ -1,0 +1,61 @@
+-- Table: room
+CREATE TABLE room (
+    id VARCHAR(512) PRIMARY KEY,
+    name VARCHAR(256) NOT NULL,
+    location VARCHAR(256),
+    ip_address VARCHAR(256),
+    workspace_id VARCHAR(256) UNIQUE,
+    health_check_enabled BOOLEAN DEFAULT TRUE,
+    test_call_enabled BOOLEAN DEFAULT TRUE,
+    health_check_time VARCHAR(10) DEFAULT '06:00',
+    test_call_time VARCHAR(10) DEFAULT '07:00',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Table: alert
+CREATE TABLE alert (
+    id SERIAL PRIMARY KEY,
+    room_id VARCHAR(512) NOT NULL REFERENCES room(id) ON DELETE CASCADE,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    alert_type VARCHAR(256),
+    severity VARCHAR(100),
+    title VARCHAR(512),
+    description TEXT,
+    status VARCHAR(100) DEFAULT 'open',
+    room_name VARCHAR(256)
+);
+
+-- Table: health_check
+CREATE TABLE health_check (
+    id SERIAL PRIMARY KEY,
+    room_id VARCHAR(512) NOT NULL REFERENCES room(id) ON DELETE CASCADE,
+    name VARCHAR(256),
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(100),
+    device_statuses TEXT,
+    software_version VARCHAR(50),
+    uptime_hours DOUBLE PRECISION,
+    temperature DOUBLE PRECISION,
+    error_message TEXT,
+    ambient_noise DOUBLE PRECISION DEFAULT 0.0
+);
+
+-- Table: test_call
+CREATE TABLE test_call (
+    id SERIAL PRIMARY KEY,
+    room_id VARCHAR(512) NOT NULL REFERENCES room(id) ON DELETE CASCADE,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    call_id BIGINT,
+    duration_seconds INTEGER,
+    status VARCHAR(20),
+    packet_loss_percent DOUBLE PRECISION,
+    jitter DOUBLE PRECISION,
+    latency DOUBLE PRECISION,
+    resolution VARCHAR(20),
+    frame_rate INTEGER,
+    audio_quality VARCHAR(20),
+    video_quality VARCHAR(20),
+    error_message TEXT,
+    api_metadata TEXT
+);

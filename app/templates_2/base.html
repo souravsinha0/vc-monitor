@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}VC Monitor{% endblock %}</title>
+    <style>
+        /* Reset and base */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin:0; padding:0;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.5;
+        }
+        /* Center container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        header, footer {
+            background: #343a40;
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+        }
+        nav {
+            margin-bottom: 1rem;
+        }
+        nav a {
+            margin-right: 1rem;
+            text-decoration: none;
+            color: #007bff;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        /* Responsive table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+        }
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 0.75rem;
+            text-align: left;
+            word-wrap: break-word;
+        }
+        th {
+            background: #e9ecef;
+        }
+        /* Buttons */
+        button {
+            padding: 0.4rem 0.8rem;
+            margin: 0 0.2rem;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button.primary {
+            background-color: #007bff;
+            color: white;
+        }
+        button.danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            nav, table {
+                font-size: 0.9rem;
+            }
+            table, th, td {
+                display: block;
+            }
+            tr {
+                margin-bottom: 1rem;
+                border-bottom: 2px solid #dee2e6;
+            }
+            th {
+                display: none;
+            }
+            td {
+                position: relative;
+                padding-left: 50%;
+                border: none;
+                border-bottom: 1px solid #dee2e6;
+            }
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 50%;
+                padding-left: 1rem;
+                font-weight: bold;
+                white-space: nowrap;
+            }
+        }
+    </style>
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    <header><h1>VC Monitor System</h1></header>
+    <nav class="container">
+        <a href="/">Home</a>
+        <a href="/manage-rooms">Manage Rooms</a>
+        <!-- Add other nav links -->
+    </nav>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        &copy; 2025 Velocis Systems. All rights reserved.
+    </footer>
+</body>
+</html>

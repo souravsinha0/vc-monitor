@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Create New Room</h2>
+<form method="post" action="/rooms">
+
+  <div class="mb-3">
+    <label for="name" class="form-label">Room Name</label>
+    <input type="text" id="name" name="name" class="form-control" required autofocus>
+  </div>
+
+  <div class="mb-3">
+    <label for="location" class="form-label">Location</label>
+    <input type="text" id="location" name="location" class="form-control">
+  </div>
+
+  <div class="mb-3">
+    <label for="ip_address" class="form-label">IP Address</label>
+    <input type="text" id="ip_address" name="ip_address" class="form-control">
+  </div>
+
+  <div class="mb-3">
+    <label for="workspace_id" class="form-label">Select Workspace</label>
+    <select id="workspace_id" name="workspace_id" class="form-select" required>
+      <option value="" disabled selected>-- Select Workspace --</option>
+      {% for ws in workspaces %}
+      <option value="{{ ws.id }}">{{ ws.displayName or ws.name or ws.id }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-check">
+    <input type="checkbox" id="health_check_enabled" name="health_check_enabled" class="form-check-input" checked>
+    <label for="health_check_enabled" class="form-check-label">Enable Daily Health Check</label>
+  </div>
+
+  <div class="mb-3 mt-2">
+    <label for="health_check_datetime" class="form-label">Health Check Schedule (Date & Time IST)</label>
+    <input type="datetime-local" id="health_check_datetime" name="health_check_datetime" class="form-control" required>
+    <small class="form-text text-muted">Select date and time to run daily health check.</small>
+  </div>
+
+  <div class="form-check">
+    <input type="checkbox" id="test_call_enabled" name="test_call_enabled" class="form-check-input" checked>
+    <label for="test_call_enabled" class="form-check-label">Enable Daily Test Call</label>
+  </div>
+
+  <div class="mb-3 mt-2">
+    <label for="test_call_datetime" class="form-label">Test Call Schedule (Date & Time IST)</label>
+    <input type="datetime-local" id="test_call_datetime" name="test_call_datetime" class="form-control" required>
+    <small class="form-text text-muted">Select date and time to run daily test calls.</small>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Create Room</button>
+  
+</form>
+
+<script>
+  // Optional: Initialize datetime-local inputs with current date & time in IST timezone
+  // Note: datetime-local expects local browser timezone, converting IST to browser local is not straightforward.
+  // Alternatively, you can leave blank for user to pick.
+</script>
+{% endblock %}

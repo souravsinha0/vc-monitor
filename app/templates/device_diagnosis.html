@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Manual Diagnosis Call</h2>
+<html>
+<!-- <head>
+    <title>Device Diagnosis</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head> -->
+<body>
+    <!-- <h1>Run Device Diagnosis Manually</h1> -->
+    <form method="post">
+        Rooms: <select name="room_id" >
+            {% for rm in rooms %}
+            <option value="{{ rm.id }}">{{ rm.name }}</option>
+            {% endfor %}
+        </select><br>
+        <button type="submit">Run Diagnosis</button>
+    </form>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .dropdown-menu-wide {
+    min-width: 350px; /* wider dropdown */
+  }
+</style>
+<h2>Health Reports</h2>
+
+<div class="mb-3">
+  <a href="/rooms/export/health" class="btn btn-success">Export as CSV</a>
+</div>
+
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>Timestamp</th>
+      <th>Room</th>
+      <th>Overall Status</th>
+      <th>Device Statuses</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for report in reports %}
+    <tr>
+      <td>{{ report.timestamp }}</td>
+      <td>{{ report.room_name }}</td>
+      <td>{{ report.status or 'Unknown' }}</td>
+      <td>
+        <div class="dropdown">
+          <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton{{ loop.index }}" data-bs-toggle="dropdown" aria-expanded="false">
+            Devices
+          </button>
+          <ul class="dropdown-menu dropdown-menu-wide" aria-labelledby="dropdownMenuButton{{ loop.index }}">
+            {% for device in report.device_statuses %}
+            <li>
+              <div class="px-3 py-4">
+                <strong>Product:</strong> {{ device.product }}<br>
+                <strong>Type:</strong> {{ device.type }}<br>
+                <strong>Status:</strong> {{ device.status }}<br>
+                {% if device.status == 'connected_with_issues' and device.issues %}
+                    <strong>Issues:</strong> 
+                    {% for issue in device.issues %}
+                        {{ issue }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                    <br>
+                {% endif %}
+              </div>
+            </li>
+            {% else %}
+            <li><div class="px-3 py-2">No devices available.</div></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No health reports available.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<nav aria-label="Page navigation">
+  <ul class="pagination justify-content-center">
+    {% if page > 1 %}
+    <li class="page-item"><a class="page-link" href="?page={{ page - 1 }}">Previous</a></li>
+    {% else %}
+    <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    {% endif %}
+    <li class="page-item active"><span class="page-link">{{ page }}</span></li>
+    <li class="page-item"><a class="page-link" href="?page={{ page + 1 }}">Next</a></li>
+  </ul>
+</nav>
+{% endblock %}

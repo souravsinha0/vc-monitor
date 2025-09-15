@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Device Health Monitor</h2>
+<table class="table table-striped mt-3">
+  <thead>
+    <tr>
+      <th>Device Name</th>
+      <th>IP Address</th>
+      <th>Health Status</th>
+      <th>Last Checked</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for device in devices %}
+    <tr>
+      <td>{{ device.display_name }}</td>
+      <td>{{ device.ip }}</td>
+      <td>{{ device.health or 'Unknown' }}</td>
+      <td>{{ device.last_check_time or '-' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">No devices found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

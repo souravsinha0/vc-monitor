@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Call Metrics Monitor</h2>
+<table class="table table-striped mt-3">
+  <thead>
+    <tr>
+      <th>Timestamp</th>
+      <th>Device IP</th>
+      <th>Packet Loss (%)</th>
+      <th>Jitter (ms)</th>
+      <th>Latency (ms)</th>
+      <th>Resolution</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for call in calls %}
+    <tr>
+      <td>{{ call.timestamp }}</td>
+      <td>{{ call.device_ip }}</td>
+      <td>{{ call.packet_loss }}</td>
+      <td>{{ call.jitter }}</td>
+      <td>{{ call.latency }}</td>
+      <td>{{ call.resolution }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">No call metrics found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

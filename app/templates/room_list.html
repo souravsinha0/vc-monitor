@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h2>Rooms</h2>
+    <a href="/rooms/create" class="btn btn-primary">Create New Room</a>
+</div>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Workspace ID</th>
+            <th>Health Check</th>
+            <th>Test Call</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for room in rooms %}
+        <tr>
+            <td>{{ room.name }}</td>
+            <td>{{ room.location }}</td>
+            <td>{{ room.workspace_id }}</td>
+            <td>{{ 'Enabled' if room.health_check_enabled else 'Disabled' }}</td>
+            <td>{{ 'Enabled' if room.test_call_enabled else 'Disabled' }}</td>
+            <td>
+                <a href="/rooms/{{ room.id }}/edit" class="btn btn-sm btn-info">Edit</a>
+                <a href="/rooms/{{ room.id }}/delete" class="btn btn-sm btn-danger" onclick="return confirm('Delete this room?');">Delete</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6">No rooms found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
